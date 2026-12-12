@@ -1,0 +1,96 @@
+---
+title: Testing Strategy
+description: Unit, integration, runtime, and platform testing.
+---
+
+Testing should establish component behavior at multiple levels.
+
+## Test layers
+
+1. Static checks and syntax validation.
+2. Unit tests for individual components.
+3. Integration tests for service communication.
+4. Runtime health checks.
+5. Platform-specific tests.
+6. Hardware and performance tests.
+
+## Test record
+
+Every test report should include its command, environment, expected behavior, actual result, and date.
+
+## Regression testing
+
+After changing a belt or shared interface, test dependent components and confirm that previously working behavior remains intact.
+
+## FLG isolated integration audit — 14 November 2026
+
+<Badge>Isolated tests passed</Badge>
+
+### Environment and scope
+
+- Source tree audited: `FLG-OS`
+- Test environment: isolated copy at `FLG-OS-TEST-20261114-183723`
+- Original source, Git repository, runtime databases, and Vault data were left unchanged.
+- No production services were started during this build.
+
+### Test results
+
+The isolated build log records four adapter integration tests passing. The test areas included:
+
+- Screen lifecycle coordination.
+- Idle resource release callbacks.
+- One-record Vault retrieval behavior.
+- Managed worker registration and execution.
+- Rejection of an unknown worker.
+- Python source syntax validation.
+
+The syntax audit checked 13 Python files and reported zero syntax failures.
+
+These results apply to the isolated adapters and test copy. They do not establish that the adapters are connected to the production application.
+
+### Production source trace
+
+The read-only source audit located these production modules under `kernel/flg_thermal/`:
+
+- `adaptive_controller.py`
+- `resource_governor.py`
+- `on_demand.py`
+- `work_scheduler.py`
+- `worker_runtime.py`
+- `task_supervisor.py`
+- `vault_stream.py`
+
+The audit found CLI utilities calling selected cooling, resource, worker, supervisor, and Vault functions. In the searched `kernel`, `tools`, `app`, and `integrations` paths, it did not find first-party belt-service callers for the worker execution functions.
+
+The production Vault stream provides read-only SQLite access and a one-record retrieval function. The isolated pager test verifies one-record-per-request behavior using a test adapter. A production UI-to-Vault paging connection was not located in the inspected paths.
+
+### Platform and AI integration findings
+
+The inspected Crimson Demo Android project contains a launcher `MainActivity`. The lifecycle search did not locate Android service, WorkManager, or JobScheduler integration in that project. This finding is limited to the inspected Android project.
+
+The source searches did not establish a production model connection or agent registry. References to Ollama in belt policy and scheduling code establish belt classification, not a verified model-orchestration connection.
+
+### Evidence files
+
+The audit artifacts are stored in the isolated test directory:
+
+- `reports/BUILD-SUMMARY.txt`
+- `reports/PRODUCTION-INTEGRATION-TRACE.txt`
+- `reports/FLG-VAULT-PAGING-AUDIT-20261114-190211.txt`
+- `reports/source-audit.json`
+- `BUILD-LOG.txt`
+
+### Verification status
+
+| Area | Recorded status |
+|---|---|
+| Isolated adapter tests | PASS — four tests recorded |
+| Python syntax audit | PASS — 13 files, zero syntax failures |
+| Production thermal modules | Source located |
+| Worker runtime production callers | CLI callers found; first-party belt callers not located in searched paths |
+| Production UI-to-Vault paging | Not verified |
+| Android lifecycle integration | Limited evidence in inspected project |
+| AI model/agent orchestration | Not verified |
+| Production runtime integration | Not established by this audit |
+
+**Interpretation:** This audit establishes successful isolated adapter tests and identifies production modules and CLI call paths. It is not an end-to-end test of all nine belts or a production application integration test.

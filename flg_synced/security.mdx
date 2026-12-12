@@ -1,0 +1,20 @@
+---
+title: Security and Data Protection
+description: Source safety, permissions, secrets, and operational boundaries.
+---
+
+Security should be considered across source control, runtime services, local data, and automation.
+
+## Requirements
+
+- Do not commit credentials or private tokens.
+- Restrict access to sensitive local files.
+- Keep secrets outside public documentation.
+- Validate inputs received by services.
+- Limit service permissions to required operations.
+- Record security-relevant failures.
+- Review changes before publishing.
+
+## Documentation rule
+
+Never publish private keys, tokens, passwords, personal records, or unredacted sensitive logs.

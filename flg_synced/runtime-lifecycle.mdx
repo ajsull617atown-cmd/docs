@@ -1,0 +1,35 @@
+---
+title: Runtime Lifecycle
+description: Startup, health checks, dependencies, and shutdown.
+---
+
+This page describes the lifecycle expected of FLG-OS services.
+
+## Startup
+
+1. Load and validate configuration.
+2. Identify required services and dependencies.
+3. Start services in a controlled order.
+4. Check each service's health.
+5. Report unavailable or degraded components.
+6. Make the user interface reflect observed runtime state.
+
+## Runtime monitoring
+
+A useful health report distinguishes:
+
+- Process started.
+- Service responding.
+- Dependency available.
+- Feature operational.
+- Feature verified by a test.
+
+These are separate states.
+
+## Failure handling
+
+A failed dependency should produce a visible degraded state. Thermal or hardware information that is unavailable should not be treated as a safe measurement.
+
+## Shutdown
+
+Shutdown behavior should be documented for each service, including cleanup, child processes, and persistent data.

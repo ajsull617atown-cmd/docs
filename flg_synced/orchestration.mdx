@@ -1,0 +1,33 @@
+---
+title: AI Orchestration
+description: AI services, model integration, and coordinated decisions.
+---
+
+FLG-OS includes an AI-oriented architecture intended to coordinate specialized services and development workflows.
+
+## Areas of responsibility
+
+- Model access and local inference integration.
+- Routing tasks to suitable components.
+- Exposing system context to permitted services.
+- Recording outcomes and relevant telemetry.
+- Separating automated suggestions from actions requiring approval.
+
+## Local model integration
+
+The Ollama belt is the named local-model integration component.
+
+Documentation should identify the configured model, runtime endpoint, resource requirements, and a reproducible inference test before describing a model as operational.
+
+## Learning systems
+
+The Self-Learning belt is part of the architecture. Its actual learning behavior, data sources, update process, and evaluation criteria must be established from source and tests.
+
+## Verification checklist
+
+- [ ] Model service responds.
+- [ ] A documented model is available.
+- [ ] A reproducible inference test passes.
+- [ ] Errors and timeouts are observable.
+- [ ] Resource use is measured.
+- [ ] Automated actions have defined permission boundaries.

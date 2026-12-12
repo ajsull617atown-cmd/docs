@@ -1,0 +1,25 @@
+---
+title: GPU Workloads
+description: GPU workload placement, verification, and fallback behavior.
+---
+
+GPU workload management should make decisions based on verified capability and current system conditions.
+
+## Required states
+
+- Candidate: hardware appears suitable.
+- Available: required runtime components are present.
+- Verified: a representative workload completed successfully.
+- Enabled: FLG is permitted to dispatch that workload.
+- Held: execution is paused because required conditions are unknown or unsafe.
+
+## Safety requirements
+
+- Unknown thermal state should not be interpreted as a safe state.
+- Failed compute verification should not be reported as successful GPU execution.
+- CPU fallback should be explicit and observable.
+- Workload placement decisions should include a reason.
+
+## Evidence
+
+Keep driver detection, compute tests, dispatch status, and actual workload results as separate records.

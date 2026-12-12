@@ -1,0 +1,37 @@
+---
+title: Verification and Evidence
+description: How FLG-OS implementation claims are tested and recorded.
+---
+
+FLG-OS documentation uses evidence-based implementation claims.
+
+## Evidence categories
+
+- Source inspection.
+- Configuration inspection.
+- Unit tests.
+- Integration tests.
+- Runtime health checks.
+- Hardware capability tests.
+- Reproducible workload results.
+
+## Evidence record template
+
+For each claim, record:
+
+| Field | Record |
+|---|---|
+| Claim | What is being established |
+| Component | Relevant FLG component |
+| Source | File path and relevant symbol |
+| Test | Exact command or test procedure |
+| Result | Actual output |
+| Environment | Device, OS, versions |
+| Date | Test date |
+| Status | Verified, implemented, experimental, planned, or unknown |
+
+## Reporting rules
+
+A successful startup does not establish every feature works. A detected device does not establish workload execution. A documented design does not establish implementation.
+
+Use precise status labels and preserve raw test output where practical.

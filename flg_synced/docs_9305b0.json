@@ -1,0 +1,26 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "version": 2,
+  "name": "Mintlify",
+  "colors": {
+    "primary": "#16A34A"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Introduction",
+        "pages": [
+          "bench-lab",
+          "bench-lab (1)",
+          "cerberus-forge-theme",
+          "hardware",
+          "installation",
+          "introduction",
+          "quickstart",
+          "reactor-live"
+        ]
+      }
+    ]
+  }
+}

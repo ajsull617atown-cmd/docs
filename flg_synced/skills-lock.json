@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "blender-mcp": {
+      "source": "vladmdgolam/agent-skills",
+      "commit": "b66d157341c7c08023f6ef61324bd3ba3c1b6f85",
+      "sourceType": "github",
+      "skillPath": "skills/blender-mcp/SKILL.md",
+      "computedHash": "b9935b3e5afaeb2742094e98270db6b8598913d91a1fcafa33aba313614d4adf"
+    }
+  }
+}

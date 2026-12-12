@@ -1,0 +1,97 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "FLG Engine Docs",
+  "description": "FactoryLine Gaming OS engineering documentation",
+  "colors": {
+    "primary": "#dc2626",
+    "light": "#ef4444",
+    "dark": "#dc2626"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "group": "Architecture",
+        "pages": [
+          "architecture/overview",
+          "belts/nine-belts"
+        ]
+      },
+      {
+        "group": "Graphics",
+        "pages": [
+          "graphics/vulkan"
+        ]
+      },
+      {
+        "group": "AI Integration",
+        "pages": [
+          "ai/knowledge-system"
+        ]
+      },
+      {
+        "group": "Engineering Runtime",
+        "pages": [
+          "FLG-BELT-COOLING-INTEGRATION",
+          "FLG-WORKLOAD-SCHEDULER",
+          "FLG-BELT-WORKER-RUNTIME"
+        ]
+      },
+      {
+        "group": "Evidence",
+        "pages": [
+          "evidence/verification"
+        ]
+      },
+      {
+        "group": "Core Architecture",
+        "pages": [
+          "architecture/nine-belts",
+          "architecture/runtime-lifecycle"
+        ]
+      },
+      {
+        "group": "AI Systems",
+        "pages": [
+          "ai/orchestration",
+          "ai/local-models"
+        ]
+      },
+      {
+        "group": "Graphics and Compute",
+        "pages": [
+          "graphics/gpu-workloads"
+        ]
+      },
+      {
+        "group": "Platforms",
+        "pages": [
+          "platforms/android",
+          "platforms/desktop"
+        ]
+      },
+      {
+        "group": "Engineering",
+        "pages": [
+          "engineering/development-workflow",
+          "engineering/verification",
+          "engineering/security",
+          "engineering/testing",
+          "engineering/roadmap"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/glossary"
+        ]
+      }
+    ]
+  }
+}

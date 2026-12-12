@@ -1,0 +1,26 @@
+---
+title: Development Workflow
+description: Source preservation, changes, testing, and review.
+---
+
+FLG-OS development should preserve traceability between source, changes, tests, and documentation.
+
+## Recommended workflow
+
+1. Inspect the existing source.
+2. Record the current state.
+3. Make a focused change.
+4. Review the exact diff.
+5. Run relevant tests.
+6. Record the results.
+7. Update documentation to match verified behavior.
+
+## Source preservation
+
+Before changing a core component, identify its entry points, dependencies, configuration, and callers.
+
+Avoid replacing entire project files when a focused change is sufficient.
+
+## Documentation changes
+
+Documentation-only work should remain separate from runtime source changes. Review `git status` and the diff before committing.

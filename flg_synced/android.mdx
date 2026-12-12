@@ -1,0 +1,32 @@
+---
+title: Android Platform
+description: FLG-OS development and runtime considerations on Android.
+---
+
+The Android target uses Termux as a primary development and runtime environment.
+
+## Platform profile
+
+The documented development device is a Samsung Galaxy Note 20 Ultra with a Snapdragon processor, 12 GB RAM, Android 13, and ARM64.
+
+## Environment boundaries
+
+Termux and a Linux distribution running through proot are separate execution environments.
+
+- Termux provides Android-native command-line access.
+- Ubuntu proot provides a Linux userspace for compatible tools.
+- Shared files can be accessed through the Termux home directory.
+- Linux CLI compatibility does not imply native Android kernel access.
+
+## Engineering considerations
+
+- Android process and storage permissions.
+- Battery and thermal limits.
+- ARM64 package availability.
+- Native library compatibility.
+- Background execution restrictions.
+- Graphics driver compatibility.
+
+## Verification
+
+Record commands and outputs from the actual Android device. Do not assume desktop Linux behavior is identical on Android.
